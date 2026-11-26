@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b45">
+<title>سامانه گارانتی | الکترو ریموت پارسیان</title>
+<style>
+:root{--navy:#071b45;--navy2:#0d2d68;--gold:#e6b52e;--bg:#f3f6fc;--ink:#152342;--muted:#66738d;--line:#dce4f1;--green:#168653;--red:#c23b45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif}
+header{background:linear-gradient(110deg,#061536,#103879);color:#fff;padding:18px 16px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:2px solid var(--gold);border-radius:15px;display:grid;place-items:center;color:var(--gold);font-size:25px}
+h1{font-size:19px;margin:0 0 5px}.sub{color:#e9d18a;font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button,.btn{border:0;border-radius:12px;padding:11px 15px;font:inherit;cursor:pointer}
+nav button{background:#ffffff16;color:white;border:1px solid #ffffff30}nav button.active{background:var(--gold);color:#172343;font-weight:bold}
+main{max-width:1050px;margin:22px auto;padding:0 14px}.hero{background:linear-gradient(120deg,#0b2a61,#123d82);color:white;border-radius:20px;padding:22px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero h2{margin:0 0 8px;font-size:21px}.hero p{margin:0;color:#d9e5ff;line-height:1.9;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 20px #1b37600a}
+.card h3{margin:0 0 14px;font-size:16px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+input,select{width:100%;border:1px solid var(--line);background:#fbfcff;border-radius:11px;padding:13px;font:inherit;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:#5378bf;box-shadow:0 0 0 3px #5378bf18}
+.primary{background:var(--gold);color:#172343;font-weight:bold;width:100%}.secondary{background:#eaf0fb;color:#17366f}.danger{background:#fff0f0;color:var(--red)}
+.result{margin-top:14px;padding:15px;border-radius:13px;background:#f3f6fc;border:1px solid var(--line);line-height:2}
+.ok{border-color:#b7e1cb;background:#f0fbf5}.bad{border-color:#f0c2c5;background:#fff5f5}
+.small{font-size:12px;color:var(--muted);line-height:1.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}.stat{background:#f5f7fc;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--muted);background:#f7f9fd}
+.tablebox{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{font-size:12px}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#eaf7ef;color:var(--green);font-size:11px}.expired{background:#fff0f0;color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px;line-height:2}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}h1{font-size:16px}.hero{padding:18px}.card{padding:15px}}
+</style></head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo">⌂</div><div><h1>الکترو ریموت پارسیان</h1><div class="sub">سامانه مدیریت و استعلام گارانتی ۱۲ ماهه</div></div></div>
+ <nav><button class="active" data-tab="verify">استعلام مشتری</button><button data-tab="admin">پنل مدیریت</button></nav>
+</div></header>
+<main>
+<section id="verify">
+ <div class="hero"><h2>استعلام اصالت و وضعیت گارانتی</h2><p>شماره سریال درج‌شده روی برچسب محصول را وارد کنید تا وضعیت گارانتی را مشاهده کنید.</p></div>
+ <div class="card"><h3>🔎 بررسی گارانتی محصول</h3>
+  <div class="field"><label>شماره سریال کالا</label><input id="lookupSerial" placeholder="مثلاً ERP-00001" autocomplete="off"></div>
+  <button class="primary" id="lookupBtn">استعلام گارانتی</button><div id="lookupResult"></div>
+ </div>
+</section>
+<section id="admin" class="hidden">
+ <div class="hero"><h2>پنل مدیریت گارانتی</h2><p>ثبت محصول، اختصاص سریال و مدیریت سوابق گارانتی. مدت گارانتی پیش‌فرض ۱۲ ماه است.</p></div>
+ <div class="stats"><div class="stat"><b id="totalCount">۰</b><span>کل ثبت‌ها</span></div><div class="stat"><b id="activeCount">۰</b><span>گارانتی فعال</span></div><div class="stat"><b id="expiredCount">۰</b><span>منقضی‌شده</span></div></div>
+ <div class="grid">
+  <div class="card"><h3>＋ ثبت گارانتی جدید</h3>
+   <div class="field"><label>نام مشتری</label><input id="customer" placeholder="نام و نام خانوادگی"></div>
+   <div class="field"><label>شماره تماس مشتری</label><input id="phone" inputmode="tel" placeholder="09xxxxxxxxx"></div>
+   <div class="field"><label>نوع محصول</label><select id="product"><option>جک پارکینگ</option><option>دوربین مداربسته</option><option>کرکره برقی</option><option>دزدگیر اماکن</option><option>سایر</option></select></div>
+   <div class="field"><label>مدل / توضیحات محصول</label><input id="model" placeholder="مدل دستگاه (اختیاری)"></div>
+   <div class="field"><label>تاریخ شروع گارانتی</label><input id="startDate" type="date"></div>
+   <button class="primary" id="addBtn">ثبت و تولید شماره سریال</button>
+   <div id="newRecord"></div>
+  </div>
+  <div class="card"><h3>⚙️ ابزارهای مدیریت</h3>
+   <div class="field"><label>جستجو در سوابق</label><input id="searchRecords" placeholder="سریال، مشتری، شماره تماس یا محصول"></div>
+   <div class="actions"><button class="secondary" id="exportBtn">خروجی پشتیبان JSON</button><button class="secondary" id="csvBtn">دریافت CSV</button><button class="danger" id="clearBtn">پاک‌کردن همه اطلاعات</button></div>
+   <p class="small">برای انتقال سوابق بین گوشی و کامپیوتر، از خروجی JSON در این دستگاه نسخه پشتیبان بگیرید. در دستگاه دیگر، فایل را بازیابی کنید (قابلیت بازیابی در نسخه بعدی افزوده می‌شود).</p>
+   <p class="small"><b>توجه:</b> این نسخه اولیه اطلاعات را فقط در همین مرورگر ذخیره می‌کند و هنوز پایگاه داده آنلاین یا ورود امن مدیر ندارد.</p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>فهرست گارانتی‌ها</h3><div class="tablebox"><table><thead><tr><th>سریال</th><th>مشتری</th><th>محصول</th><th>شروع</th><th>پایان</th><th>وضعیت</th></tr></thead><tbody id="records"></tbody></table></div><div id="empty" class="small">هنوز گارانتی ثبت نشده است.</div></div>
+</section>
+</main>
+<footer>الکترو ریموت پارسیان · فروش، نصب و تعمیرات جک پارکینگ، دوربین مداربسته، کرکره برقی و دزدگیر اماکن<br>۰۹۱۲۹۲۲۵۷۸۶ · ۰۹۳۷۴۰۴۲۴۹۶</footer>
+<script>
+const $=id=>document.getElementById(id), KEY='erp_warranties_v1';
+let records=JSON.parse(localStorage.getItem(KEY)||'[]');
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+function save(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+function dateAdd(date,months){let d=new Date(date+'T12:00:00');d.setMonth(d.getMonth()+months);return d.toISOString().slice(0,10)}
+function fmt(s){if(!s)return '—';return new Date(s+'T12:00:00').toLocaleDateString('fa-IR')}
+function active(r){return new Date(r.end+'T23:59:59')>=new Date()}
+function status(r){return active(r)?'فعال':'منقضی‌شده'}
+function render(){
+ const act=records.filter(active).length;
+ $('totalCount').textContent=fa(records.length);$('activeCount').textContent=fa(act);$('expiredCount').textContent=fa(records.length-act);
+ const q=$('searchRecords').value.trim().toLowerCase();
+ const filtered=records.filter(r=>[r.serial,r.customer,r.phone,r.product,r.model].join(' ').toLowerCase().includes(q));
+ $('records').innerHTML=filtered.map(r=>`<tr><td><b>${esc(r.serial)}</b></td><td>${esc(r.customer||'—')}</td><td>${esc(r.product)}</td><td>${fmt(r.start)}</td><td>${fmt(r.end)}</td><td><span class="pill ${active(r)?'':'expired'}">${status(r)}</span></td></tr>`).join('');
+ $('empty').style.display=filtered.length?'none':'block';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));$('verify').classList.toggle('hidden',b.dataset.tab!=='verify');$('admin').classList.toggle('hidden',b.dataset.tab!=='admin');render()});
+$('startDate').value=new Date().toISOString().slice(0,10);
+$('addBtn').onclick=()=>{
+ const start=$('startDate').value;if(!start){alert('تاریخ شروع را انتخاب کنید.');return}
+ const serial='ERP-'+String(Date.now()).slice(-7);
+ const r={serial,customer:$('customer').value.trim(),phone:$('phone').value.trim(),product:$('product').value,model:$('model').value.trim(),start,end:dateAdd(start,12),created:new Date().toISOString()};
+ records.unshift(r);save();$('newRecord').innerHTML=`<div class="result ok">گارانتی ثبت شد.<br>شماره سریال: <b>${serial}</b><br>پایان گارانتی: ${fmt(r.end)}</div>`;
+ ['customer','phone','model'].forEach(id=>$(id).value='');
+};
+$('lookupBtn').onclick=()=>{
+ const s=$('lookupSerial').value.trim().toUpperCase();const r=records.find(x=>x.serial.toUpperCase()===s);
+ if(!s){$('lookupResult').innerHTML='<div class="result bad">لطفاً شماره سریال را وارد کنید.</div>';return}
+ if(!r){$('lookupResult').innerHTML='<div class="result bad">این شماره سریال در سامانه ثبت نشده است. برای بررسی با پشتیبانی تماس بگیرید.</div>';return}
+ $('lookupResult').innerHTML=`<div class="result ${active(r)?'ok':'bad'}"><b>${active(r)?'✓ گارانتی معتبر و فعال':'گارانتی منقضی شده است'}</b><br>سریال: ${esc(r.serial)}<br>محصول: ${esc(r.product)}<br>مدل: ${esc(r.model||'—')}<br>تاریخ شروع: ${fmt(r.start)}<br>تاریخ پایان: ${fmt(r.end)}<br>مدت گارانتی: ۱۲ ماه</div>`;
+};
+$('searchRecords').oninput=render;
+$('exportBtn').onclick=()=>download('erp-warranty-backup.json',JSON.stringify(records,null,2),'application/json');
+$('csvBtn').onclick=()=>{let rows=[['Serial','Customer','Phone','Product','Model','Start','End'],...records.map(r=>[r.serial,r.customer,r.phone,r.product,r.model,r.start,r.end])];download('erp-warranties.csv','\uFEFF'+rows.map(row=>row.map(x=>'"'+String(x||'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('clearBtn').onclick=()=>{if(confirm('همه سوابق این مرورگر پاک شود؟ این کار برگشت‌پذیر نیست.')){records=[];save();$('newRecord').innerHTML=''}};
+render();
+</script></body></html>
